@@ -3,6 +3,9 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, cel = matchMedia('(max-aspect-ratio:4/5)').matches;
 matchMedia('(max-aspect-ratio:4/5)').addEventListener('change', () => location.reload());
 const T = window.IMOVEIS, B = window.BAIRROS, IMG = '../img/predio/';
+/* imoveis com visita em 3D no ar: ganham a etiqueta e abrem a lista */
+const TRES = new Set(['8736']), tres = x => TRES.has(x.c);
+const ETQ = '<span class="etq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 20.6 7.3v9.4L12 21.4 3.4 16.7V7.3ZM3.4 7.3 12 12l8.6-4.7M12 12v9.4"/></svg>Visita em 3D</span>';
 const rs = (v, c) => 'R$ ' + v.toLocaleString('pt-BR', c ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
 const curto = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : v >= 1e5 ? 'R$ ' + Math.round(v / 1e3) + ' mil' : rs(v);
 const num = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
@@ -94,12 +97,12 @@ function corta(L) {
   } return F;
 }
 function andares() {
-  vivos = T.filter(x => serve(x, st) && cabe(x)).sort((a, b) => (st.cresce ? 1 : -1) * (a.p - b.p));
+  vivos = T.filter(x => serve(x, st) && cabe(x)).sort((a, b) => tres(b) - tres(a) || (st.cresce ? 1 : -1) * (a.p - b.p));
   const n = vivos.length, t = TIPO[st.t]; $('#total').innerHTML = n ? `<b>${n}</b> ${t[n > 1 ? 2 : 1]} ${st.o === 'a' ? 'para alugar' : 'à venda'}` : 'Nenhuma janela acesa'; $('#ordem').textContent = st.cresce ? 'do menor valor' : 'do maior valor'; $('#ordem').hidden = n < 2; $('#ordem').setAttribute('aria-label', st.cresce ? 'Em ordem do menor valor. Trocar para o maior' : 'Em ordem do maior valor. Trocar para o menor');
   obs.disconnect(); perto.disconnect();
   caixa.innerHTML = n ? corta(vivos).map(([m, L]) => {
     const pos = (x, k) => { const [a, b] = MOD[m][k]; return `left:${(a / MOD.L * 100).toFixed(2)}%;width:${((b - a) / MOD.L * 100).toFixed(2)}%`; };
-    return `<div class="andar">${L.map((x, k) => `<a class="jan" tabindex="-1" aria-hidden="true" href="#${x.c}" data-c="${x.c}" style="${pos(x, k)}"><img data-s="capas/${x.c}.webp" alt=""></a>`).join('')}<img data-s="${arq(m, 'n')}" alt=""><img class="l" data-s="${arq(m, 'l')}" alt=""></div><div class="laje">${L.map((x, k) => `<a class="dados" href="#${x.c}" data-c="${x.c}" style="${pos(x, k)}"><span><span class="preco">${rs(x.p)}</span><span class="bai">${B[x.b][1]}</span></span><span><span class="n">${ficha(x) || x.n}</span><span class="m">${mes(x)}</span></span></a>`).join('')}</div>`;
+    return `<div class="andar">${L.map((x, k) => `<a class="jan" tabindex="-1" aria-hidden="true" href="#${x.c}" data-c="${x.c}" style="${pos(x, k)}"><img data-s="capas/${x.c}.webp" alt="">${tres(x) ? ETQ : ''}</a>`).join('')}<img data-s="${arq(m, 'n')}" alt=""><img class="l" data-s="${arq(m, 'l')}" alt=""></div><div class="laje">${L.map((x, k) => `<a class="dados" href="#${x.c}" data-c="${x.c}" style="${pos(x, k)}"><span><span class="preco">${rs(x.p)}</span><span class="bai">${B[x.b][1]}</span></span><span><span class="n">${ficha(x) || x.n}</span><span class="m">${mes(x)}</span></span>${tres(x) ? '<span class="so">Tem visita em 3D</span>' : ''}</a>`).join('')}</div>`;
   }).join('') : `<div class="vazio"><p class="g">Aqui não tem janela acesa agora. Abra o valor ou escolha outro bairro.</p></div>`;
   $$('.andar', caixa).forEach(a => { perto.observe(a); obs.observe(a); }); mede(); anda();
 }
@@ -118,14 +121,13 @@ $('.lift .volta').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavi
 
 /* entrar na janela */
 const dl = $('#dentro'), ZAP = 'https://wa.me/5527997560299?text='; let onde = null;
-const tresD = window.VISITA3D || {};
 const linha = (n, v, k = '') => `<div class="${k}"><dt>${n}</dt><dd>${v}</dd></div>`;
 function monta(x) {
   const [pre, bn] = B[x.b], al = x.o === 'a', i = vivos.indexOf(x), pv = i >= 0 ? vivos[i + 1] : null;
   const k = []; if (x.a) k.push([num(x.a), 'm²']); if (x.q) k.push([x.q, x.q > 1 ? 'quartos' : 'quarto']); if (x.s) k.push([x.s, x.s > 1 ? 'suítes' : 'suíte']); if (x.w) k.push([x.w, x.w > 1 ? 'banheiros' : 'banheiro']); if (x.v) k.push([x.v, x.v > 1 ? 'vagas' : 'vaga']);
   const conta = al ? linha('Aluguel', rs(x.p, 1)) + (x.k ? linha('Condomínio', rs(x.k, 1)) : '') + (x.i ? linha('Parcela do IPTU', rs(x.i, 1)) : '') + (x.m > x.p ? linha('Por mês', rs(x.m), 'fim') : linha('Por mês', rs(x.p), 'fim')) : (x.k ? linha('Condomínio por mês', rs(x.k, 1)) : '') + (x.i ? linha('Parcela do IPTU', rs(x.i, 1)) : '') + linha('Valor', rs(x.p), 'fim');
   dl.innerHTML = `<div class="sai"><button class="fio" type="button" data-sai>Voltar ao prédio</button><span>Código ${x.c}</span></div>
-  <div class="ini"><figure><img src="capas/${x.c}.webp" alt="${x.n} ${pre} ${bn}"></figure><div>${tresD[x.c] ? `<a class="tres fio" href="${tresD[x.c]}">Entrar e andar em 3D</a>` : ''}<h2 class="g">${bn}</h2><p class="tp">${x.n} ${al ? 'para alugar' : 'à venda'}</p><div class="num">${k.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('')}</div><dl class="conta">${conta}</dl><a class="ver" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(`Olá! Quero visitar o imóvel de código ${x.c}, ${pre} ${bn}.`)}">Quero visitar</a></div></div>
+  <div class="ini"><figure><img src="capas/${x.c}.webp" alt="${x.n} ${pre} ${bn}"></figure><div>${tres(x) ? `<a class="tres" href="../imovel/${x.c}/">${ETQ}<b>Entrar e andar pelo imóvel</b></a>` : ''}<h2 class="g">${bn}</h2><p class="tp">${x.n} ${al ? 'para alugar' : 'à venda'}</p><div class="num">${k.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('')}</div><dl class="conta">${conta}</dl><a class="ver" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(`Olá! Quero visitar o imóvel de código ${x.c}, ${pre} ${bn}.`)}">Quero visitar</a></div></div>
   <div class="txt" hidden><div></div><ul></ul></div><div class="fts"></div>${pv ? `<a class="prox" href="#${pv.c}" data-c="${pv.c}"><p class="g">A janela ao lado fica ${B[pv.b][0]} ${B[pv.b][1]}</p><span>${rs(pv.p)}</span></a>` : ''}`;
   dl.setAttribute('aria-label', `${x.n} ${pre} ${bn}, código ${x.c}`); dl.scrollTop = 0;
   fetch(`ficha/${x.c}.json`).then(r => r.json()).then(f => {

@@ -1,29 +1,44 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-modo="capa" data-luz="tarde">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Apartamento na Praia da Costa · Aliança Web Imóveis</title>
-<meta name="description" content="Entre no apartamento: 107,64 m², 3 quartos, 2 vagas, com vista para o Morro do Moreno.">
+<title>Entre no apartamento da Praia da Costa · Aliança Web Imóveis</title>
+<meta name="description" content="Ande por dentro do apartamento de 108 m², 3 quartos e 2 vagas, com vista para o Morro do Moreno.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#000820">
+<meta name="theme-color" content="#00113a">
 <link rel="icon" href="../../img/icone.png">
-<link rel="stylesheet" href="../visita.css">
+<link rel="preload" href="../../fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="capa.webp" as="image" media="(min-aspect-ratio:4/5)">
+<link rel="stylesheet" href="../passeio.css">
 </head>
-<body data-pasta="./" data-modo="maquete" data-ini-sala="2" data-ini-entrada="0">
-<canvas id="cena" role="application" aria-label="Apartamento em três dimensões. Setas para os lados giram, seta para cima anda, seta para baixo mostra a planta."></canvas>
-<div class="veu"></div>
-<div id="marcas"></div>
-<header>
-  <div><h1 class="g">Praia da Costa</h1><p>107,64 m², 3 quartos, 2 vagas<br><b>R$&nbsp;10.000 por mês</b></p></div>
-  <a class="volta" href="../../">Voltar</a>
-</header>
-<p id="dica"><span class="m">Toque num ambiente para entrar<small>Feito com as fotos do anúncio, medidas aproximadas</small></span><span class="d">Arraste para olhar em volta<span class="c"> e toque nos círculos para andar</span></span></p>
-<footer>
-  <nav id="ambientes" aria-label="Ambientes"></nav>
-  <div class="fim"><button id="maquete" class="acao">Entrar</button><a class="acao" href="https://wa.me/5527997560299?text=Ol%C3%A1!%20Quero%20visitar%20o%20apartamento%20da%20Praia%20da%20Costa%2C%20c%C3%B3digo%208736." rel="noopener">Marcar visita</a></div>
-</footer>
-<div id="andamento"></div>
-<script type="module" src="../visita.js"></script>
+<body data-pasta="./">
+<main id="palco">
+  <picture id="capa"><source media="(max-aspect-ratio:4/5)" srcset="capa-cel.webp"><img src="capa.webp" alt="Sala do apartamento no fim da tarde, com a vista do Morro do Moreno"></picture>
+  <canvas id="cena" tabindex="0" role="application" aria-label="Apartamento em três dimensões. Setas para cima e para baixo andam, para os lados giram. A planta leva a cada ambiente."></canvas>
+  <div class="veu"></div>
+  <header>
+    <a class="logo" href="../../" aria-label="Aliança Web Imóveis, início"><img src="../../img/logo.webp" alt="" width="150" height="56"></a>
+    <p id="comodo" class="g" aria-live="polite"></p>
+    <a class="fio volta" href="../../imoveis/#8736">Voltar ao imóvel</a>
+    <button class="fio" id="sair" type="button">Sair</button>
+  </header>
+  <section class="intro">
+    <h1 class="g">Entre no apartamento da Praia da&nbsp;Costa</h1>
+    <button id="entrar" type="button" disabled><span>Entrar</span><i id="barra"></i></button>
+    <p><b>108</b> m², <b>3</b> quartos, <b>2</b> vagas. <b>R$&nbsp;10.833</b> por mês com condomínio e&nbsp;IPTU.</p>
+  </section>
+  <p id="dica"><span class="m">Arraste para olhar em volta. Toque no chão para andar.</span></p>
+  <div class="base">
+    <div id="planta"></div>
+    <div class="cmd">
+      <button class="fio" id="luz" type="button"><span class="n">Ver à noite</span><span class="t">Ver no fim da tarde</span></button>
+      <button class="fio" id="cima" type="button"><span class="c">Ver de cima</span><span class="d">Voltar para dentro</span></button>
+      <a class="fio ou" href="https://wa.me/5527997560299?text=Ol%C3%A1!%20Quero%20visitar%20o%20apartamento%20da%20Praia%20da%20Costa%2C%20c%C3%B3digo%208736." rel="noopener">Marcar visita</a>
+    </div>
+  </div>
+  <p class="nota">Medidas aproximadas. Mobília e vista ilustrativas.</p>
+</main>
+<script type="module" src="../passeio.js"></script>
 </body>
 </html>
