@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aliança Web Imóveis · Vila Velha</title>
+<meta name="description" content="Imóveis para alugar e comprar em Vila Velha, na Praia da Costa, em Itapuã e na Praia de Itaparica.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030d33">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" href="fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/F-pc.webp" media="(min-aspect-ratio:4/5)">
+<link rel="preload" as="image" href="img/F-cel.webp" media="(max-aspect-ratio:4/5)">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#inicio" aria-label="Aliança Web Imóveis, início"><img src="img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis"></a>
+  <nav aria-label="Principal">
+    <a href="https://www.aliancawebimoveis.com/aluguel">Alugar</a>
+    <a href="https://www.aliancawebimoveis.com/venda">Comprar</a>
+    <a href="https://www.aliancawebimoveis.com/captacao">Anunciar meu imóvel</a>
+    <a href="https://www.portalunsoft.com.br/area-do-cliente/aliancaweb">Área do cliente</a>
+  </nav>
+  <a class="so-cel atalho" href="#busca">Buscar</a>
+</header>
+<main>
+<section class="abre" id="inicio">
+  <h1><span>Uma dessas</span> <span>janelas é a sua</span></h1>
+  <div class="quadro" data-cidade="abre" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio:4/5)" srcset="img/F-cel.webp"><img src="img/F-pc.webp" width="2400" height="1500" alt="" fetchpriority="high"></picture>
+    <div class="luz"><div class="acesa"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/A-cel.webp"><img src="img/A-pc.webp" width="2400" height="1500" alt=""></picture></div></div>
+    <canvas></canvas>
+  </div>
+  <div class="so-cel portas">
+    <a class="g" href="https://www.aliancawebimoveis.com/aluguel">Alugar <b data-n="aluguel/tudo">149</b></a>
+    <a class="g" href="https://www.aliancawebimoveis.com/venda">Comprar <b data-n="venda/tudo">360</b></a>
+    <p><a href="https://www.aliancawebimoveis.com/captacao">Anunciar meu imóvel</a><a href="https://wa.me/5527997560299" rel="noopener">Falar com a equipe</a></p>
+  </div>
+  <form class="frase" id="busca" aria-label="Buscar imóvel">
+    <p class="g">Quero <span class="troca" data-c="op"></span> <span data-um>um</span><br><span class="troca" data-c="tipo"></span> <span data-em>na</span><br><span class="troca" data-c="bairro"></span></p>
+    <p class="resp"><span data-resp aria-live="polite"></span><a data-ver href="#">Ver agora</a></p>
+  </form>
+</section>
+</main>
+<script src="js/rotas.js"></script><script src="js/contagem.js"></script><script src="js/site.js"></script>
+</body>
+</html>
