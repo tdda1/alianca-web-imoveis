@@ -75,10 +75,21 @@ function pinta() {
     t.forEach((m, j) => { const ok = cabe(m), cx = x + jw * (.3 + j % col) + jw * .16, cy = base - h + alto * (.75 + Math.floor(j / col)); if (ok) { c.fillStyle = '#ffb25e'; c.globalAlpha = .2; c.fillRect(cx - 3, cy - 3, jw * .68 + 6, alto * .62 + 6); c.globalAlpha = .82 + .18 * acaso(+m.c); c.fillStyle = acaso(+m.c + 5) > .4 ? '#ffcf95' : '#ffbe73'; } else c.fillStyle = '#1c315c'; c.fillRect(cx, cy, jw * .68, alto * .62); c.globalAlpha = 1; });
   });
   const max2 = Math.max(...torres.map(t => t.length ? (Math.ceil(t.length / col) + 1.1) * alto + (cel ? 78 : 76) : 0));
-  const fx = $('.faixa'); fx.style.setProperty('--i', X0 * W + 'px'); fx.style.setProperty('--l', (X1 - X0) * W + 'px'); fx.style.setProperty('--alt', Math.min(Math.max(max2 + 34, cel ? W * .44 : 0), H) + 'px');
+  const fx = $('.faixa'); fx.style.setProperty('--i', X0 * W + 'px'); fx.style.setProperty('--l', (X1 - X0) * W + 'px'); { const alt = Math.min(Math.max(max2 + 34, cel ? W * .44 : 0), H); fx.style.setProperty('--alt', alt + 'px'); fx.style.setProperty('--altn', alt); }
 }
 const pontas = [$('.ponta.de'), $('.ponta.ate')];
-function pontasPoe() { pontas.forEach((p, i) => { const v = i ? st.ate : st.de, x = (X0 + (X1 - X0) * v / 1000) * innerWidth; p.style.setProperty('--x', x + 'px'); $('b', p).textContent = curto(valor(v)); $('input', p).value = v; $('input', p).setAttribute('aria-valuetext', rs(valor(v))); p.classList.toggle('vira', i ? x > innerWidth * .5 : false); }); }
+function pontasPoe() {
+  const W = innerWidth, X = [st.de, st.ate].map(v => (X0 + (X1 - X0) * v / 1000) * W), sp = pontas.map(p => $('span', p));
+  pontas.forEach((p, i) => { const v = i ? st.ate : st.de; p.style.setProperty('--x', X[i] + 'px'); $('b', p).textContent = curto(valor(v)); $('input', p).value = v; $('input', p).setAttribute('aria-valuetext', rs(valor(v))); });
+  /* de que lado do fio cada valor fica: nunca um sobre o outro, nem sobre o fio do vizinho; sem espaco, um sobe uma linha */
+  const w = sp.map(e => e.offsetWidth), vao = (i, e) => e ? [X[i] - w[i], X[i]] : [X[i], X[i] + w[i]], dentro = ([a, z]) => a >= 4 && z <= W - 4;
+  const livre = (e0, e1) => { const a = vao(0, e0), z = vao(1, e1); return dentro(a) && dentro(z) && (a[1] + 12 <= z[0] || z[1] + 12 <= a[0]) && !(X[1] > a[0] - 6 && X[1] < a[1] + 6) && !(X[0] > z[0] - 6 && X[0] < z[1] + 6); };
+  const passa = (i, e) => { const [a, z] = vao(i, e), o = X[1 - i]; return !(o > a - 6 && o < z + 6); };
+  let e = [[0, X[1] > W * .5 ? 1 : 0], [1, 0], [0, 0], [1, 1]].find(l => livre(...l)), sobe = [0, 0];
+  if (!e) { const op = [[1, 0], [0, 0], [1, 1], [0, 1]].filter(l => dentro(vao(0, l[0])) && dentro(vao(1, l[1]))); /* o de baixo nao pode ser cortado pelo fio do de cima */
+    if ((e = op.find(l => passa(1, l[1])))) sobe = [1, 0]; else if ((e = op.find(l => passa(0, l[0])))) sobe = [0, 1]; else { e = op[0] || [0, 1]; sobe = [1, 0]; } }
+  pontas.forEach((p, i) => { p.classList.toggle('vira', !!e[i]); p.style.setProperty('--off', e[i] ? -w[i] + 'px' : '0px'); p.style.setProperty('--sobe', sobe[i] ? '1' : '0'); });
+}
 let espera = 0;
 pontas.forEach((p, i) => $('input', p).addEventListener('input', e => { const v = +e.target.value; if (i) st.ate = Math.max(v, st.de + 60); else st.de = Math.min(v, st.ate - 60); pontasPoe(); pinta(); clearTimeout(espera); espera = setTimeout(() => { frase(); andares(); }, 160); }));
 

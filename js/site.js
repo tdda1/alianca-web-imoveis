@@ -1,7 +1,7 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const N = window.CONTAGEM.n, SITE = 'https://www.aliancawebimoveis.com';
+const N = window.CONTAGEM.n;
 $$('[data-n]').forEach(e => { if (N[e.dataset.n] != null) e.textContent = N[e.dataset.n]; });
 
 /* a cidade: a luz das janelas acompanha o dedo ou o mouse; parada, passeia sozinha pela orla */
@@ -42,8 +42,8 @@ const abre = monta(); alto.addEventListener('change', () => location.reload());
 
 /* a busca em uma frase */
 const OP = { aluguel: 'alugar', venda: 'comprar' };
-const TIPO = { apartamento: ['um', 'apartamento', 'apartamentos'], casa: ['uma', 'casa', 'casas'], cobertura: ['uma', 'cobertura', 'coberturas'], loja: ['uma', 'loja', 'lojas'], imovel: ['um', 'imóvel', 'imóveis'] };
-const BAIRRO = { 'praia-da-costa': ['na', 'Praia da Costa'], itapua: ['em', 'Itapuã'], 'praia-de-itaparica': ['na', 'Praia de Itaparica'], 'praia-das-gaivotas': ['na', 'Praia das Gaivotas'], 'coqueiral-de-itaparica': ['em', 'Coqueiral de Itaparica'], todos: ['em', 'Vila Velha'] };
+const TIPO = { apartamento: ['um', 'apartamento', 'apartamentos'], casa: ['uma', 'casa', 'casas'], cobertura: ['uma', 'cobertura', 'coberturas'], comercial: ['um', 'ponto comercial', 'pontos comerciais'], tudo: ['um', 'imóvel', 'imóveis'] };
+const BAIRRO = { 'praia-da-costa': ['na', 'Praia da Costa'], itapua: ['em', 'Itapuã'], 'praia-de-itaparica': ['na', 'Praia de Itaparica'], 'praia-das-gaivotas': ['na', 'Praia das Gaivotas'], 'coqueiral-de-itaparica': ['em', 'Coqueiral de Itaparica'], todos: ['em', 'qualquer bairro'] };
 const LUZ = alto.matches ? { 'praia-da-costa': [.8, .47], itapua: [.12, .72], 'praia-de-itaparica': [.05, .85] } : { 'praia-da-costa': [.6, .56], itapua: [.1, .72], 'praia-de-itaparica': [.02, .82] };
 const st = { op: 'aluguel', tipo: 'apartamento', bairro: 'praia-da-costa' };
 const conta = o => { const s = { ...st, ...o }; return N[`${s.op}/${s.tipo}/${s.bairro}`] || 0; };
@@ -53,9 +53,9 @@ const caixas = $$('.troca');
 function frase() {
   $('[data-um]').textContent = TIPO[st.tipo][0]; $('[data-em]').textContent = BAIRRO[st.bairro][0];
   for (const x of caixas) { const c = x.dataset.c; $('button', x).firstChild.data = nome(c, st[c]); $$('li', x).forEach(li => { const v = li.dataset.v, n = conta({ [c]: v }); li.setAttribute('aria-selected', v === st[c]); li.classList.toggle('zero', !n); $('b', li).textContent = n; }); }
-  const n = conta({}), fim = st.op === 'aluguel' ? 'para alugar' : 'à venda', b = st.bairro === 'todos' ? '' : '/' + st.bairro;
+  const n = conta({}), fim = st.op === 'aluguel' ? 'para alugar' : 'à venda', b = st.bairro === 'todos' ? '' : '&bairro=' + st.bairro;
   $('[data-resp]').textContent = n ? `${n} ${TIPO[st.tipo][n > 1 ? 2 : 1]} ${fim}` : `Sem ${TIPO[st.tipo][1]} ${fim} aqui agora`;
-  const v = $('[data-ver]'); v.textContent = n ? 'Ver agora' : 'Ver o bairro todo'; v.href = `${SITE}/${st.op}/${n ? st.tipo : 'imovel'}/vila-velha${b}`;
+  const v = $('[data-ver]'); v.textContent = n ? 'Ver agora' : 'Ver o bairro todo'; v.href = `imoveis/?op=${st.op}&tipo=${n ? st.tipo : 'tudo'}${b}`;
 }
 const fecha = m => caixas.forEach(x => { if (x !== m) { x.classList.remove('aberta'); $('button', x).setAttribute('aria-expanded', 'false'); } });
 for (const x of caixas) {
