@@ -102,7 +102,7 @@ const caixa = $('#andares'), obs = new IntersectionObserver(l => l.forEach(e => 
 const acende = a => { $$('img[data-s]', a).forEach(i => { i.src = i.dataset.s; }); $$('.jan', a).forEach((j, k) => { const im = $('img', j), ok = () => setTimeout(() => j.classList.add('pr'), calmo ? 0 : 160 + k * 260); im.complete && im.naturalWidth ? ok() : im.onload = ok; }); requestAnimationFrame(() => a.classList.add('on')); };
 const perto = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { $$('img[data-s]', e.target).forEach(i => { i.src = i.dataset.s; i.removeAttribute('data-s'); }); perto.unobserve(e.target); } }), { rootMargin: '90% 0px 90% 0px' });
 const ficha = x => { const n = []; if (x.a) n.push(`<span><b>${num(x.a)}</b> m²</span>`); if (x.q) n.push(`<span><b>${x.q}</b> ${x.q > 1 ? 'quartos' : 'quarto'}</span>`); if (x.v) n.push(`<span><b>${x.v}</b> ${x.v > 1 ? 'vagas' : 'vaga'}</span>`); return n.join(''); };
-const mes = x => x.o === 'a' ? (x.m > x.p ? `total ${rs(x.m)}` : '') : x.k ? `${cel ? "cond." : "condomínio"} ${rs(x.k)}` : '';
+const mes = x => x.o === 'a' ? (x.m > x.p ? `total ${rs(x.m)}` : '') : x.k ? `cond. ${rs(x.k)}` : '';
 function corta(L) {
   const F = []; let i = 0, ant = '';
   while (i < L.length) {

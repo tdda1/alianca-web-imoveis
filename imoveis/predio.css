@@ -69,6 +69,7 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .dados,.jan{cursor:pointer}
 /* tela deitada estreita: o que não cabe na largura da janela sai inteiro, sem invadir a janela vizinha */
 @media(min-aspect-ratio:4/5) and (max-width:1380px){.dados>span{flex-wrap:wrap;overflow:hidden;height:1.45em;align-content:flex-start}.dados>span:nth-of-type(1){height:max(21px,2.75vw)}.dados>span:nth-of-type(2){height:27px}.dados .n{flex-wrap:wrap;height:27px;overflow:hidden;gap:0 .7em}}
+@media(min-aspect-ratio:4/5) and (max-width:879px){.dados .n{font-size:14px;gap:0 .45em;letter-spacing:-.01em}.dados .n b{font-size:1.2em}}
 .vazio{padding:12vw var(--lado) 14vw;background:var(--noite)}.vazio p{font-size:5vw;line-height:1.05;max-width:14em}
 .lift{position:fixed;z-index:5;right:0;top:0;bottom:0;width:calc(100vw/11);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .lift.on{opacity:1;visibility:visible}
