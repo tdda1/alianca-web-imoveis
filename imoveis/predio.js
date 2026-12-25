@@ -135,14 +135,14 @@ cab.onpointerup = cab.onpointercancel = () => lift.classList.remove('leva');
 $('.lift .volta').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); };
 
 /* entrar na janela */
-const dl = $('#dentro'), ZAP = 'https://wa.me/5527997560299?text='; let onde = null;
+const dl = $('#dentro'), ZAP = { a: 'https://wa.me/5527997560299?text=', v: 'https://wa.me/5527997735432?text=' }; let onde = null;
 const linha = (n, v, k = '') => `<div class="${k}"><dt>${n}</dt><dd>${v}</dd></div>`;
 function monta(x) {
   const [pre, bn] = B[x.b], al = x.o === 'a', i = vivos.indexOf(x), pv = i >= 0 ? vivos[i + 1] : null;
   const k = []; if (x.a) k.push([num(x.a), 'm²']); if (x.q) k.push([x.q, x.q > 1 ? 'quartos' : 'quarto']); if (x.s) k.push([x.s, x.s > 1 ? 'suítes' : 'suíte']); if (x.w) k.push([x.w, x.w > 1 ? 'banheiros' : 'banheiro']); if (x.v) k.push([x.v, x.v > 1 ? 'vagas' : 'vaga']);
   const conta = al ? linha('Aluguel', rs(x.p, 1)) + (x.k ? linha('Condomínio', rs(x.k, 1)) : '') + (x.i ? linha('Parcela do IPTU', rs(x.i, 1)) : '') + (x.m > x.p ? linha('Por mês', rs(x.m), 'fim') : linha('Por mês', rs(x.p), 'fim')) : (x.k ? linha('Condomínio por mês', rs(x.k, 1)) : '') + (x.i ? linha('Parcela do IPTU', rs(x.i, 1)) : '') + linha('Valor', rs(x.p), 'fim');
   dl.innerHTML = `<div class="sai"><button class="fio" type="button" data-sai>Voltar ao prédio</button><span>Código ${x.c}</span></div>
-  <div class="ini"><figure><img src="capas/${x.c}.webp" alt="${x.n} ${pre} ${bn}"></figure><div>${tres(x) ? `<a class="tres" href="../imovel/${x.c}/">${ETQ}<b>Entrar e andar pelo imóvel</b></a>` : ''}<h2 class="g">${bn}</h2><p class="tp">${x.n} ${al ? 'para alugar' : 'à venda'}</p><div class="num">${k.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('')}</div><dl class="conta">${conta}</dl><a class="ver" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(`Olá! Quero visitar o imóvel de código ${x.c}, ${pre} ${bn}.`)}">Quero visitar</a></div></div>
+  <div class="ini"><figure><img src="capas/${x.c}.webp" alt="${x.n} ${pre} ${bn}"></figure><div>${tres(x) ? `<a class="tres" href="../imovel/${x.c}/">${ETQ}<b>Entrar e andar pelo imóvel</b></a>` : ''}<h2 class="g">${bn}</h2><p class="tp">${x.n} ${al ? 'para alugar' : 'à venda'}</p><div class="num">${k.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join('')}</div><dl class="conta">${conta}</dl><a class="ver" target="_blank" rel="noopener" href="${ZAP[x.o]}${encodeURIComponent(`Olá! Quero visitar o imóvel de código ${x.c}, ${pre} ${bn}.`)}">Quero visitar</a></div></div>
   <div class="txt" hidden><div></div><ul></ul></div><div class="fts"></div>${pv ? `<a class="prox" href="#${pv.c}" data-c="${pv.c}"><p class="g">A janela ao lado fica ${B[pv.b][0]} ${B[pv.b][1]}</p><span>${rs(pv.p)}</span></a>` : ''}`;
   dl.setAttribute('aria-label', `${x.n} ${pre} ${bn}, código ${x.c}`); dl.scrollTop = 0;
   fetch(`ficha/${x.c}.json`).then(r => r.json()).then(f => {
