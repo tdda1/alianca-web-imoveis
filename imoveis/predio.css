@@ -67,6 +67,8 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .dados .n{font-size:max(15px,1.06vw);display:flex;gap:.7em}.dados .n b{font-size:1.3em}
 .dados .m{font-size:max(15px,1vw);color:#d5deee}.dados .bai{font-size:max(16px,1.2vw)}
 .dados,.jan{cursor:pointer}
+/* tela deitada estreita: o que não cabe na largura da janela sai inteiro, sem invadir a janela vizinha */
+@media(min-aspect-ratio:4/5) and (max-width:1380px){.dados>span{flex-wrap:wrap;overflow:hidden;height:1.45em;align-content:flex-start}.dados>span:nth-of-type(1){height:max(21px,2.75vw)}.dados>span:nth-of-type(2){height:27px}.dados .n{flex-wrap:wrap;height:27px;overflow:hidden;gap:0 .7em}}
 .vazio{padding:12vw var(--lado) 14vw;background:var(--noite)}.vazio p{font-size:5vw;line-height:1.05;max-width:14em}
 .lift{position:fixed;z-index:5;right:0;top:0;bottom:0;width:calc(100vw/11);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .lift.on{opacity:1;visibility:visible}
@@ -74,6 +76,7 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .lift .volta{position:absolute;right:26px;top:36px;padding:8px 0;background-position:0 100%;font-size:16px;white-space:nowrap;text-shadow:0 0 12px #00113a,0 0 4px #00113a}
 .lift .cab{position:absolute;right:14px;top:84px;height:44px;padding:0 12px;display:flex;align-items:center;white-space:nowrap;background:var(--noite);border-right:3px solid var(--fio);color:var(--ouro);font-weight:300;font-size:20px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .lift.leva .cab{cursor:grabbing}
+@media(min-aspect-ratio:4/5) and (max-width:1380px){.lift .volta{background-color:var(--noite);padding:8px 0 8px 12px;text-shadow:none}}
 /* dentro da janela */
 #dentro{border:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--noite);color:#fff;overflow:hidden auto;overscroll-behavior:contain;clip-path:inset(var(--c,0 0 0 0))}
 #dentro:focus{outline:0}

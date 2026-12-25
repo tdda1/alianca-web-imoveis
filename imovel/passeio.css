@@ -47,7 +47,7 @@ header{position:absolute;z-index:3;left:var(--lado);right:var(--lado);top:28px;d
  .veu{background:linear-gradient(#00113ab0,#00113a00 17%,#00113a00 24%,#00113aa6 46%,#00113ae6 74%,#00113a)}
  .logo img{width:112px}header{top:20px}.intro{right:24px;max-width:none;bottom:max(64px,env(safe-area-inset-bottom))}
  .intro h1{font-size:min(12.4vw,54px);line-height:1.02}#entrar{font-size:36px;margin-top:24px}.intro p{font-size:18px;margin-top:20px}
- .nota{left:24px;right:auto;bottom:22px}#comodo{font-size:min(9.6vw,42px)}
+ .nota{left:24px;right:auto;bottom:22px}#comodo{font-size:min(9.6vw,42px);right:76px;white-space:normal;text-wrap:balance}
  #planta{width:42vw}.cmd{flex-direction:column;align-items:flex-end;gap:12px;font-size:18px}
  #dica{bottom:auto;top:58%;width:84vw;font-size:19px}
  [data-modo=cima] .nota{bottom:auto;top:78px;width:62vw}

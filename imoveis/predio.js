@@ -4,7 +4,7 @@ const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches, cel = match
 matchMedia('(max-aspect-ratio:4/5)').addEventListener('change', () => location.reload());
 const T = window.IMOVEIS, B = window.BAIRROS, IMG = '../img/predio/';
 /* imoveis com visita em 3D no ar: ganham a etiqueta e abrem a lista */
-const TRES = new Set(['8736','8662']), tres = x => TRES.has(x.c);
+const TRES = new Set(['8736','8662','9298']), tres = x => TRES.has(x.c);
 const ETQ = '<span class="etq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 20.6 7.3v9.4L12 21.4 3.4 16.7V7.3ZM3.4 7.3 12 12l8.6-4.7M12 12v9.4"/></svg>Visita em 3D</span>';
 const rs = (v, c) => 'R$ ' + v.toLocaleString('pt-BR', c ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
 const curto = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : v >= 1e5 ? 'R$ ' + Math.round(v / 1e3) + ' mil' : rs(v);
