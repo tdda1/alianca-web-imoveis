@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR" data-modo="capa" data-luz="tarde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entre no apartamento da Praia de Itaparica · Aliança Web Imóveis</title>
+<meta name="description" content="Ande por dentro do apartamento mobiliado de 60 m², 2 quartos e 1 vaga, na Praia de Itaparica.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aliança Web Imóveis">
+<meta property="og:title" content="Entre no apartamento da Praia de Itaparica · Aliança Web Imóveis">
+<meta property="og:description" content="Ande por dentro do apartamento mobiliado de 60 m², 2 quartos e 1 vaga, na Praia de Itaparica.">
+<meta property="og:url" content="https://tdda1.github.io/alianca-web-imoveis/imovel/8662/">
+<meta property="og:image" content="https://tdda1.github.io/alianca-web-imoveis/img/link-8662.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00113a">
+<link rel="icon" href="../../img/icone.png">
+<link rel="preload" href="../../fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="capa.webp" as="image" media="(min-aspect-ratio:4/5)">
+<link rel="stylesheet" href="../passeio.css?v=4">
+</head>
+<body data-pasta="./">
+<main id="palco">
+  <picture id="capa"><source media="(max-aspect-ratio:4/5)" srcset="capa-cel.webp"><img src="capa.webp" alt="Sala mobiliada do apartamento no fim da tarde, com a varanda ao fundo"></picture>
+  <canvas id="cena" tabindex="0" role="application" aria-label="Apartamento em três dimensões. Setas para cima e para baixo andam, para os lados giram. A planta leva a cada ambiente."></canvas>
+  <div class="veu"></div>
+  <header>
+    <a class="logo" href="../../" aria-label="Aliança Web Imóveis, início"><img src="../../img/logo.webp" alt="" width="150" height="56"></a>
+    <p id="comodo" class="g" aria-live="polite"></p>
+    <a class="fio volta" href="../../imoveis/#8662">Voltar ao imóvel</a>
+    <button class="fio" id="sair" type="button">Sair</button>
+  </header>
+  <section class="intro">
+    <h1 class="g">Entre no apartamento da Praia de&nbsp;Itaparica</h1>
+    <button id="entrar" type="button"><span>Entrar</span><i id="barra"></i></button>
+    <p><b>60</b> m², <b>2</b> quartos, <b>1</b> vaga, mobiliado. <b>R$&nbsp;5.313</b> por mês com condomínio e&nbsp;IPTU.</p>
+  </section>
+  <p id="dica"><span class="m">Arraste para olhar em volta. Toque no chão para andar.</span></p>
+  <div class="base">
+    <div id="planta"></div>
+    <div class="cmd">
+      <button class="fio" id="luz" type="button"><span class="n">Ver à noite</span><span class="t">Ver no fim da tarde</span></button>
+      <button class="fio" id="cima" type="button"><span class="c">Ver de cima</span><span class="d">Voltar para dentro</span></button>
+      <a class="fio ou" href="https://wa.me/5527997560299?text=Ol%C3%A1!%20Quero%20visitar%20o%20apartamento%20da%20Praia%20de%20Itaparica%2C%20c%C3%B3digo%208662." rel="noopener">Marcar visita</a>
+    </div>
+  </div>
+  <p class="nota">Medidas aproximadas. Vista ilustrativa.</p>
+</main>
+<script>entrar.onclick=capa.onclick=()=>{window.quer=1;document.documentElement.classList.add('abrindo');entrar.firstElementChild.textContent='Carregando 0%'}</script>
+<script type="module" src="../passeio.js"></script>
+</body>
+</html>
