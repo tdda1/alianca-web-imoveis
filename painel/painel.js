@@ -94,7 +94,7 @@ function estado() {
 }
 function limpaFotos() { const usa = JSON.stringify([d, pub, guarda.le('antes')]); try { Object.keys(localStorage).filter(k => k.startsWith('alianca-foto-')).forEach(k => { if (!usa.includes(k.slice(13))) localStorage.removeItem(k); }); } catch { } }
 $('#publicar').onclick = () => {
-  const v = guarda.le('antes') || []; v.unshift({ q: Date.now(), d: pub }); guarda.poe('antes', v.slice(0, 5));
+  const v = guarda.le('antes') || []; v.unshift({ q: Date.now(), d: pub }); guarda.poe('antes', v.length > 5 ? [...v.slice(0, 4), v.at(-1)] : v);
   pub = copia(d); if (!guarda.poe('publicado', pub)) return avisa('Este navegador ficou sem espaço para guardar.', true);
   limpaFotos(); estado(); avisa('Publicado na demonstração, só neste aparelho.'); if (aba === 'con') desenha();
 };
@@ -248,7 +248,7 @@ function telaCon() {
   editor.append(el('h2', { textContent: 'Contato' }), el('p', { className: 'lida', textContent: 'Troque uma vez e muda em todas as páginas.' }), cx,
     el('div', { className: 'par' }, el('h3', { textContent: 'Recado no topo' }), el('p', { className: 'lida', textContent: 'Para recesso, feriado ou plantão. Vazio, não aparece.' }), el('div', { className: 'campos' }, campo('Recado', c.aviso, v => { c.aviso = v.trim(); mudou('.recado'); }, { linhas: 2, max: 120, dica: 'Em recesso até 4 de janeiro.' }))));
   const v = guarda.le('antes') || [];
-  if (v.length) editor.append(el('div', { className: 'par' }, el('h3', { textContent: 'Versões de antes' }), ...v.map(x => el('div', { className: 'antes' }, el('span', { textContent: new Date(x.q).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }), el('button', { type: 'button', className: 'fio', textContent: 'Trazer de volta', onclick: () => { d = copia(x.d); mudou(''); desenha(); avisa('Versão de antes trazida. Falta publicar.'); } })))));
+  if (v.length) editor.append(el('div', { className: 'par' }, el('h3', { textContent: 'Versões de antes' }), ...v.map((x, i) => el('div', { className: 'antes' }, el('span', { textContent: i === v.length - 1 ? 'O site original' : new Date(x.q).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) }), el('button', { type: 'button', className: 'fio', textContent: 'Trazer de volta', onclick: () => { d = copia(x.d); mudou(''); desenha(); avisa('Versão de antes trazida. Falta publicar.'); } })))));
 }
 
 /* ---------- as partes ---------- */
