@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Documentos · Aliança Web Imóveis</title>
+<meta name="description" content="Escolha quem você é no contrato e veja a lista de documentos para separar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aliança Web Imóveis">
+<meta property="og:title" content="Documentos · Aliança Web Imóveis">
+<meta property="og:description" content="Escolha quem você é no contrato e veja a lista de documentos para separar.">
+<meta property="og:url" content="https://tdda1.github.io/alianca-web-imoveis/documentos/">
+<meta property="og:image" content="https://tdda1.github.io/alianca-web-imoveis/img/link-inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030d33">
+<link rel="icon" href="../img/icone.png">
+<link rel="preload" href="../fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../imoveis/predio.css?v=3">
+<link rel="stylesheet" href="../dizer.css?v=3">
+</head>
+<body class="documentos">
+<header class="topo">
+  <a class="logo" href="../" aria-label="Aliança Web Imóveis, início"><img src="../img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis"></a>
+  <a class="fio" href="../#onde">Contato</a>
+</header>
+<main>
+<section class="abre">
+  <h1 class="g">O que separar antes de assinar</h1>
+  <p class="g frase">Sou <span class="troca" data-c="q"></span>, <span class="troca" data-c="p"></span></p>
+</section>
+<section class="docs" aria-label="Documentos">
+  <p class="conta-docs"><span id="quem" aria-live="polite"></span><b id="feito"></b></p>
+  <ul id="lista"></ul>
+  <small>Eventualmente a equipe pode pedir complemento na documentação.</small>
+</section>
+</main>
+<script src="../dizer.js?v=3"></script>
+<script>
+(() => {
+  const renda = 'Comprovante de rendimento atualizado, ou extratos bancários dos últimos 3 meses, ou imposto de renda completo', tel = ['2 telefones para contato', '1 e-mail'];
+  const social = 'Contrato social e última alteração', cnpj = 'CNPJ e inscrição estadual', proc = 'Procuração por instrumento público, se terceiros representam a empresa', socios = 'RG e CPF dos representantes legais';
+  const DOC = {
+    'proprietario-f': ['RG e CPF', 'Matrícula do imóvel', 'Inscrição imobiliária do IPTU, e da garagem se houver', 'Conta de energia', 'Conta de água e de gás, se houver', 'Nome da administradora do condomínio, se houver', 'Dados da conta bancária', ...tel],
+    'proprietario-j': [social, cnpj, proc, socios, 'Matrícula do imóvel', 'Contas de energia, água e gás', 'Nome da administradora do condomínio', ...tel],
+    'inquilino-f': ['RG e CPF', renda, 'Comprovante de residência atualizado', 'RG e CPF do cônjuge', ...tel],
+    'inquilino-j': [social, renda, cnpj, proc, 'Comprovante de endereço dos representantes', socios, ...tel],
+    'fiador-f': ['RG e CPF', renda, 'Comprovante de residência atualizado', 'RG e CPF do cônjuge', '1 imóvel em seu nome, sem ônus judicial ou extrajudicial', 'Certidão de casamento, ou o documento da separação ou do divórcio', ...tel],
+    'fiador-j': [social, cnpj, proc, socios, 'Comprovante de residência dos representantes', renda, 'Certidão de casamento dos representantes', ...tel]
+  };
+  const L = { q: { rot: 'Quem você é no contrato', op: [['inquilino', 'inquilino'], ['fiador', 'fiador'], ['proprietario', 'proprietário']] }, p: { rot: 'Pessoa física ou jurídica', op: [['f', 'pessoa física'], ['j', 'pessoa jurídica']] } };
+  const h = location.hash.slice(1), st = { q: L.q.op.some(o => o[0] === h) ? h : 'inquilino', p: 'f' }, U = document.getElementById('lista'), F = document.getElementById('feito');
+  const conta = () => { const c = [...U.querySelectorAll('input')]; F.textContent = `${c.filter(i => i.checked).length} de ${c.length}`; };
+  dizer(L, st, () => { U.innerHTML = DOC[st.q + '-' + st.p].map(t => `<li><label><input type="checkbox"><span>${t}</span></label></li>`).join(''); document.getElementById('quem').textContent = 'Separados'; conta(); });
+  U.onchange = conta;
+})();
+</script>
+</body>
+</html>

@@ -20,8 +20,8 @@ const OP = { a: 'alugar', v: 'comprar' };
 const TIPO = { apartamento: ['um', 'apartamento', 'apartamentos'], casa: ['uma', 'casa', 'casas'], cobertura: ['uma', 'cobertura', 'coberturas'], comercial: ['um', 'ponto comercial', 'pontos comerciais'], terreno: ['um', 'terreno', 'terrenos'], tudo: ['um', 'imóvel', 'imóveis'] };
 const QT = { 0: 'de qualquer tamanho', 1: 'com 1 quarto ou mais', 2: 'com 2 quartos ou mais', 3: 'com 3 quartos ou mais', 4: 'com 4 quartos ou mais' };
 const U = new URLSearchParams(location.search);
-const st = { o: U.get('op') === 'venda' ? 'v' : 'a', t: TIPO[U.get('tipo')] ? U.get('tipo') : 'apartamento', q: 0, b: new Set(B[U.get('bairro')] ? [U.get('bairro')] : []), de: 0, ate: 1000, cresce: false, mais: false };
-const serve = (x, s) => x.o === s.o && (s.t === 'tudo' || x.t === s.t) && x.q >= s.q && (!s.b.size || s.b.has(x.b));
+const st = { o: U.get('op') === 'venda' ? 'v' : 'a', t: TIPO[U.get('tipo')] ? U.get('tipo') : 'apartamento', q: 0, b: new Set(B[U.get('bairro')] ? [U.get('bairro')] : []), de: 0, ate: 1000, cresce: false, mais: false, y: U.get('vista') === 'mar', h: U.get('mobiliado') === 'sim', mes: U.get('op') === 'venda' ? 0 : Math.max(0, +U.get('mes') || 0) };
+const serve = (x, s) => x.o === s.o && (s.t === 'tudo' || x.t === s.t) && x.q >= s.q && (!s.b.size || s.b.has(x.b)) && (!s.y || x.y) && (!s.h || x.h) && (!s.mes || (x.m || x.p) <= s.mes);
 const ESC = {}; const escala = () => { const p = T.filter(x => serve(x, { ...st, q: 0, b: new Set })).map(x => x.p); ESC[st.o] = p.length ? [Math.min(...p) * .985, Math.max(...p) * 1.015] : [1000, 10000]; }; const refaz = () => { st.de = 0; st.ate = 1000; escala(); };
 const valor = u => { const [a, b] = ESC[st.o], v = a * Math.pow(b / a, u / 1000), p = v < 3000 ? 100 : v < 1e4 ? 250 : v < 1e5 ? 1000 : v < 1e6 ? 10000 : 100000; return (u <= 0 ? Math.floor(v / p) : u >= 1000 ? Math.ceil(v / p) : Math.round(v / p)) * p; };
 const posi = v => { const [a, b] = ESC[st.o]; return Math.max(0, Math.min(1000, 1000 * Math.log(v / a) / Math.log(b / a))); };
@@ -38,12 +38,15 @@ for (const x of caixas) {
   x.innerHTML = `<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="l-${c}">.</button><ul id="l-${c}" role="listbox" tabindex="-1" aria-label="${rot}">${LISTA[c].map(v => `<li role="option" id="o-${c}-${v}" data-v="${v}">${nome(c, v)}<b></b></li>`).join('')}</ul>`;
   const bt = $('button', x), ul = $('ul', x), li = $$('li', x); let f = 0;
   const foco = i => { f = (i + li.length) % li.length; li.forEach((l, j) => l.classList.toggle('foco', j === f)); ul.setAttribute('aria-activedescendant', li[f].id); };
-  const escolhe = v => { st[c] = c === 'q' ? +v : v; if (SQ.has(st.t)) st.q = 0; if (c !== 'q' && !T.some(i => serve(i, st))) st.b.clear(); if (c !== 'q') refaz(); fecha(); muda(); bt.focus({ preventScroll: true }); };
+  const escolhe = v => { st[c] = c === 'q' ? +v : v; if (SQ.has(st.t)) st.q = 0; if (st.o === 'v') st.mes = 0; if (c !== 'q' && !T.some(i => serve(i, st))) st.b.clear(); if (!T.some(i => serve(i, st))) { st.y = st.h = false; st.mes = 0; } if (c !== 'q') refaz(); fecha(); muda(); bt.focus({ preventScroll: true }); };
   bt.onclick = () => { const a = !x.classList.contains('aberta'); fecha(x); x.classList.toggle('aberta', a); bt.setAttribute('aria-expanded', a); if (a) { foco(li.findIndex(l => l.getAttribute('aria-selected') === 'true')); ul.focus({ preventScroll: true }); } };
   ul.onclick = e => { const l = e.target.closest('li'); if (l) escolhe(l.dataset.v); };
   ul.onkeydown = e => { const k = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); foco(f + k); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(li[f].dataset.v); } else if (e.key === 'Escape') { fecha(); bt.focus(); } else if (e.key === 'Tab') fecha(); };
 }
 addEventListener('pointerdown', e => { if (!e.target.closest('.troca')) fecha(); });
+/* o que veio da pagina inicial (vista, mobilia, valor do mes) entra na frase; um toque retira */
+const caixaX = $('#extras'), extras = () => [st.y && ['y', 'com vista para o mar'], st.h && ['h', 'mobiliado'], st.mes && ['mes', `até ${rs(st.mes)} no mês`]].filter(Boolean);
+caixaX.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.x; st[k] = k === 'mes' ? 0 : false; refaz(); muda(); $('button', caixaX)?.focus({ preventScroll: true }); };
 const caixaB = $('#bairros');
 caixaB.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.br')) { e.preventDefault(); const k = e.target.dataset.b; e.target.click(); $(`.br[data-b="${k}"]`)?.focus(); } };
 caixaB.onclick = e => { const b = e.target.closest('.br'); if (!b) return; if (b.dataset.b) { st.b.has(b.dataset.b) ? st.b.delete(b.dataset.b) : st.b.add(b.dataset.b); } else st.mais = !st.mais; muda(); };
@@ -57,6 +60,7 @@ function frase() {
   const resto = o.length - v.length; if (resto > 0) it.push(`em <span role="button" tabindex="0" class="br" aria-pressed="false">mais <b class="lin">${resto}</b> bairros</span>`);
   caixaB.classList.toggle('algum', st.b.size > 0);
   caixaB.innerHTML = it.map((x, i) => x + (i < it.length - 2 ? ', ' : i === it.length - 2 ? ' ou ' : '')).join('') || 'em Vila Velha';
+  caixaX.innerHTML = extras().map(([k, t]) => ` <button type="button" class="ex" data-x="${k}" aria-label="${t}. Retirar da busca">${t.replace(/R\$\s?[\d.]+/, '<b>$&</b>')}<i aria-hidden="true"></i></button>`).join('');
 }
 
 /* a cidade dos valores: cada janela acesa e um imovel */
@@ -161,7 +165,7 @@ let dentroDaqui = false;
 const rota = () => { const x = T.find(i => i.c === location.hash.slice(1)); if (x) { entra(x, $(`.jan[data-c="${x.c}"]`)); } else sai(); };
 addEventListener('hashchange', () => { dentroDaqui = !!location.hash; rota(); });
 
-function muda() { frase(); caixaT(); pinta(); pontasPoe(); andares(); const u = new URLSearchParams(); u.set('op', st.o === 'a' ? 'aluguel' : 'venda'); u.set('tipo', st.t); if (st.b.size === 1) u.set('bairro', [...st.b][0]); history.replaceState(null, '', '?' + u + location.hash); }
+function muda() { frase(); caixaT(); pinta(); pontasPoe(); andares(); const u = new URLSearchParams(); u.set('op', st.o === 'a' ? 'aluguel' : 'venda'); u.set('tipo', st.t); if (st.b.size === 1) u.set('bairro', [...st.b][0]); if (st.y) u.set('vista', 'mar'); if (st.h) u.set('mobiliado', 'sim'); if (st.mes) u.set('mes', st.mes); history.replaceState(null, '', '?' + u + location.hash); }
 
 /* a foto fica atras do vidro: anda um pouco mais devagar que a parede */
 if (!calmo) { let pede = 0; const vaga = () => { pede = 0; const h = innerHeight; for (const j of $$('.jan.pr')) { const r = j.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) continue; $('img', j).style.transform = `translate3d(0,${(((r.top + r.height / 2) / h - .5) * -r.height * .11).toFixed(1)}px,0)`; } }; addEventListener('scroll', () => { pede ||= requestAnimationFrame(vaga); }, { passive: true }); }

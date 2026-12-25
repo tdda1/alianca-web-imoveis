@@ -34,7 +34,7 @@ function cidade(q, rota, passeio, k) {
   new IntersectionObserver(([e]) => { const v = e.isIntersecting; if (v && !vivo) { vivo = true; t0 = performance.now(); requestAnimationFrame(anda); } else if (!v) vivo = false; }).observe(q);
   return { vai(x, y) { px = x; py = y; mao = performance.now() + 2600; } };
 }
-const alto = matchMedia('(max-aspect-ratio:4/5)'), R = window.ROTAS;
+const alto = matchMedia('(max-aspect-ratio:4/5),(max-width:760px)'), R = window.ROTAS;
 const monta = () => alto.matches
   ? cidade($('[data-cidade=abre]'), R.cel.orla, [[.12, .7], [.3, .62], [.45, .55], [.7, .49], [.9, .47]], 2.16)
   : cidade($('[data-cidade=abre]'), R.pc.orla, [[.06, .74], [.22, .64], [.42, .59], [.66, .55], [.9, .53]], .625);

@@ -19,40 +19,104 @@
 <meta name="theme-color" content="#030d33">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" href="fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/F-pc.webp" media="(min-aspect-ratio:4/5)">
-<link rel="preload" as="image" href="img/F-cel.webp" media="(max-aspect-ratio:4/5)">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" as="image" href="img/F-pc.webp" media="(min-aspect-ratio:4/5) and (min-width:761px)">
+<link rel="preload" as="image" href="img/F-cel.webp" media="(max-aspect-ratio:4/5),(max-width:760px)">
+<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="mais.css?v=3">
 </head>
 <body>
 <header class="topo">
   <a class="logo" href="#inicio" aria-label="Aliança Web Imóveis, início"><img src="img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis"></a>
-  <nav aria-label="Principal">
-    <a href="imoveis/?op=aluguel">Alugar</a>
-    <a href="imoveis/?op=venda">Comprar</a>
-    <a href="https://wa.me/5527997560299?text=Quero%20anunciar%20meu%20im%C3%B3vel">Anunciar meu imóvel</a>
+  <nav class="largo" aria-label="Principal">
+    <a href="imoveis/?op=aluguel&amp;tipo=tudo">Alugar <b data-n="aluguel/tudo"></b></a>
+    <a href="imoveis/?op=venda&amp;tipo=tudo">Comprar <b data-n="venda/tudo"></b></a>
+    <a href="anunciar/">Anunciar</a>
     <a href="https://www.portalunsoft.com.br/area-do-cliente/aliancaweb">Área do cliente</a>
+    <a href="#onde">Contato</a>
   </nav>
-  <a class="so-cel atalho" href="#busca">Buscar</a>
+  <nav class="menu" aria-label="Menu"><a href="#busca">Buscar</a><a href="#links">Links</a><a href="#inicio" class="volta">Voltar</a></nav>
 </header>
 <main>
 <section class="abre" id="inicio">
   <h1><span>Uma dessas</span> <span>janelas é a sua</span></h1>
   <div class="quadro" data-cidade="abre" aria-hidden="true">
-    <picture><source media="(max-aspect-ratio:4/5)" srcset="img/F-cel.webp"><img src="img/F-pc.webp" width="2400" height="1500" alt="" fetchpriority="high"></picture>
-    <div class="luz"><div class="acesa"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/A-cel.webp"><img src="img/A-pc.webp" width="2400" height="1500" alt=""></picture></div></div>
+    <picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="img/F-cel.webp"><img src="img/F-pc.webp" width="2400" height="1500" alt="" fetchpriority="high"></picture>
+    <div class="luz"><div class="acesa"><picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="img/A-cel.webp"><img src="img/A-pc.webp" width="2400" height="1500" alt=""></picture></div></div>
     <canvas></canvas>
   </div>
   <div class="so-cel portas">
-    <a class="g" href="imoveis/?op=aluguel">Alugar <b data-n="aluguel/tudo">148</b></a>
-    <a class="g" href="imoveis/?op=venda">Comprar <b data-n="venda/tudo">306</b></a>
-    <p><a href="https://wa.me/5527997560299?text=Quero%20anunciar%20meu%20im%C3%B3vel">Anunciar meu imóvel</a><a href="https://wa.me/5527997560299" rel="noopener">Falar com a equipe</a></p>
+    <a class="g" href="imoveis/?op=aluguel&amp;tipo=tudo">Alugar <b data-n="aluguel/tudo"></b></a>
+    <a class="g" href="imoveis/?op=venda&amp;tipo=tudo">Comprar <b data-n="venda/tudo"></b></a>
   </div>
   <form class="frase" id="busca" aria-label="Buscar imóvel">
     <p class="g">Quero <span class="troca" data-c="op"></span> <span data-um>um</span><br><span class="troca" data-c="tipo"></span> <span data-em>na</span><br><span class="troca" data-c="bairro"></span></p>
     <p class="resp"><span data-resp aria-live="polite"></span><a data-ver href="#">Ver agora</a></p>
   </form>
 </section>
+
+<section class="sala" id="visita" data-tem="im.8736">
+  <div class="palco">
+    <div class="dentro"><picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="m/sala-cel.webp"><img src="m/sala.webp" width="2880" height="1800" loading="lazy" alt="Sala do apartamento da Praia da Costa na visita em 3D"></picture></div>
+    <div class="convite"><h2>Entre antes de marcar a visita</h2><div><a class="ir" href="imovel/8736/">Entrar no apartamento</a><p><span data-num="sala"></span><br><span data-num="salames"></span></p><small>Medidas aproximadas. Mobília e vista ilustrativas.</small></div></div>
+  </div>
+</section>
+
+<section class="novo" id="primeiro">
+  <h2>Olhe estas janelas primeiro</h2>
+  <div class="quadros">
+    <article class="cx cheia toca k6" data-tem="im.9298"><img class="foto" src="m/mar.webp" width="1280" height="960" loading="lazy" alt="Varanda de um apartamento em Itapuã, de frente para a praia"><div><h3>Acorde com isto na janela</h3><div class="linha"><p data-num="mar"></p><a class="ir" href="imoveis/?op=venda&amp;tipo=apartamento&amp;bairro=itapua#9298">Ver o apartamento</a></div></div></article>
+    <article class="cx raro toca k6" data-tem="mar.n"><div><h3>Só <b class="n" data-num="marn"></b> têm vista para o mar</h3><div class="jans" aria-hidden="true"></div><p data-num="martx"></p><a class="ir" data-num="marver" href="imoveis/?op=aluguel&amp;tipo=apartamento&amp;vista=mar"></a></div><img class="tira" src="m/costa.webp" width="600" height="800" loading="lazy" alt="Varanda com vista para o mar na Praia da Costa"></article>
+    <article class="cx claro toca k6" data-tem="m2.menos"><h3><b class="n" data-num="menos"></b> abaixo do preço do bairro</h3><div class="comfoto"><img src="m/555.webp" width="600" height="736" loading="lazy" alt="Varanda do apartamento 555 na Praia da Costa"><p data-num="m2tx"></p></div><div class="barras"><div class="este">Este<span data-num="m2este"></span></div><div><i data-num="m2nome"></i><span style="--w:100%" data-num="m2bairro"></span></div></div><p class="nota" data-num="m2nota"></p><a class="ir" href="imoveis/?op=aluguel&amp;tipo=apartamento&amp;bairro=praia-da-costa#555">Conferir este preço</a></article>
+    <article class="cx cheia toca k6" data-tem="mob.n"><img class="foto larga" src="m/mala.webp" width="1280" height="854" loading="lazy" alt="Sala mobiliada de um apartamento em Itapuã"><div><h3>Entre só com a mala</h3><div class="linha"><p data-num="mobtx"></p><a class="ir" data-num="mobver" href="imoveis/?op=aluguel&amp;tipo=apartamento&amp;mobiliado=sim"></a></div></div></article>
+    <article class="cx bolso k12" data-tem="total"><div><h3>Quanto cabe no seu mês?</h3><output class="val" for="mes"></output><p class="res" aria-live="polite"></p><input id="mes" type="range" step="100" aria-label="Valor total por mês"><a class="ir" href="imoveis/?op=aluguel&amp;tipo=apartamento"></a></div><div class="predio" aria-hidden="true"></div></article>
+  </div>
+</section>
+
+<section class="dono" id="dono" data-tem="bairros">
+  <div><h2>Quanto custa um imóvel vazio?</h2><p class="g">Meu apartamento fica <select aria-label="Bairro do seu imóvel"></select></p></div>
+  <div class="perda"><b><small>R$</small><span data-dia></span></b><span>por dia parado</span>
+    <ul class="soma"><li>Aluguel que não entra no mês <span data-al></span></li><li>Condomínio e IPTU que você paga <span data-ct></span></li><li>Em três meses <span data-tri></span></li></ul>
+    <p class="nota" data-base></p><a class="ir" href="anunciar/">Anunciar meu imóvel</a></div>
+</section>
+
+<section class="novo" id="quem">
+  <h2>Quem abre a porta para você</h2>
+  <div class="quadros">
+    <article class="cx claro toca nota45 k5" data-tem="google.n"><b data-num="nota"></b><div class="estrelas" aria-hidden="true"></div><h3><b class="n" data-num="aval"></b> avaliações no Google</h3><a class="ir" href="https://g.page/r/Cf9V8JiK0oYbEAg" target="_blank" rel="noopener">Ler no Google</a></article>
+    <article class="cx k7"><h3>Imobiliária registrada, com endereço na Praia da Costa</h3><ul class="dados"><li><span>Registro</span>CRECI 5196J</li><li><span>Loja</span>Av. Hugo Musso, 1433, Vila Velha</li><li><span>Imóveis</span><em data-num="casa"></em></li></ul></article>
+    <article class="cx trilha k12"><h3>Da primeira visita até a chave</h3><ol class="passos"><li><strong>Escolha</strong>O valor do mês aparece somado, com condomínio e IPTU.</li><li><strong>Visite</strong>Com um corretor. Em 3D, na hora, quando o imóvel tiver.</li><li><strong>Documentos</strong><a href="documentos/">Veja a lista completa</a></li><li><strong>Chave</strong>Contrato assinado, a porta é sua.</li></ol></article>
+  </div>
+</section>
+
+<footer class="novo onde" id="onde">
+  <h2>Onde nos encontrar</h2>
+  <div class="rede">
+    <div><span>Loja</span><p>Av. Hugo Musso, 1433<br>Praia da Costa, Vila Velha</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Hugo%20Musso%2C%201433%2C%20Praia%20da%20Costa%2C%20Vila%20Velha" target="_blank" rel="noopener">Como chegar</a></p></div>
+    <div><span>WhatsApp</span><p><a href="https://wa.me/5527997560299" target="_blank" rel="noopener">Aluguel, (27) 99756-0299</a></p><p><a href="https://wa.me/5527997735432" target="_blank" rel="noopener">Venda, (27) 99773-5432</a></p></div>
+    <div><span>Telefone e e-mail</span><p><a href="tel:+552733996666">(27) 3399-6666</a></p><p><a href="mailto:contato@aliancawebimoveis.com">contato@aliancawebimoveis.com</a></p></div>
+  </div>
+  <p class="fim">Aliança Web Imóveis, CRECI 5196J<br>Mapa da cidade © colaboradores do OpenStreetMap</p>
+</footer>
 </main>
-<script src="js/rotas.js"></script><script src="js/contagem.js"></script><script src="js/site.js"></script>
+
+<section class="links" id="links" aria-label="Links">
+  <div class="vista"><img src="img/F-cel.webp" width="1000" height="2160" loading="lazy" alt=""><h2>Onde nos encontrar</h2></div>
+  <ul class="lista">
+    <li><a href="imoveis/?op=aluguel&amp;tipo=tudo">Alugar<span><b data-n="aluguel/tudo"></b></span></a></li>
+    <li><a href="imoveis/?op=venda&amp;tipo=tudo">Comprar<span><b data-n="venda/tudo"></b></span></a></li>
+    <li><a href="imovel/8736/"><i>Visita em <em>3</em>D</i><span>Praia da Costa</span></a></li>
+    <li><a href="https://wa.me/5527997560299" target="_blank" rel="noopener">WhatsApp aluguel<span>99756-0299</span></a></li>
+    <li><a href="https://wa.me/5527997735432" target="_blank" rel="noopener">WhatsApp venda<span>99773-5432</span></a></li>
+    <li><a href="anunciar/">Anunciar meu imóvel</a></li>
+    <li><a href="https://www.portalunsoft.com.br/area-do-cliente/aliancaweb" target="_blank" rel="noopener">Área do cliente</a></li>
+    <li><a href="documentos/">Documentos</a></li>
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Hugo%20Musso%2C%201433%2C%20Praia%20da%20Costa%2C%20Vila%20Velha" target="_blank" rel="noopener">Como chegar<span>Av. Hugo Musso</span></a></li>
+    <li><a href="https://www.instagram.com/aliancawebimoveis/" target="_blank" rel="noopener">Instagram<span>@aliancawebimoveis</span></a></li>
+    <li><a href="https://www.facebook.com/aliancawebimoveis/" target="_blank" rel="noopener">Facebook</a></li>
+  </ul>
+  <p class="pe"><a href="tel:+552733996666">(27) 3399-6666</a><a href="mailto:contato@aliancawebimoveis.com">contato@aliancawebimoveis.com</a><span>Av. Hugo Musso, 1433, Praia da Costa<br>Vila Velha, ES<br>CRECI 5196J</span></p>
+</section>
+
+<script src="js/rotas.js"></script><script src="js/contagem.js?v=3"></script><script src="js/numeros.js?v=3"></script><script src="js/site.js?v=3"></script><script src="mais.js?v=3"></script>
 </body>
 </html>

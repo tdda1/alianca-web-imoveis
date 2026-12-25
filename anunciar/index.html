@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anunciar meu imóvel · Aliança Web Imóveis</title>
+<meta name="description" content="Diga o que você tem e onde fica. A mensagem sai pronta para a equipe da Aliança, em Vila Velha.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aliança Web Imóveis">
+<meta property="og:title" content="Anunciar meu imóvel · Aliança Web Imóveis">
+<meta property="og:description" content="Diga o que você tem e onde fica. A mensagem sai pronta para a equipe da Aliança, em Vila Velha.">
+<meta property="og:url" content="https://tdda1.github.io/alianca-web-imoveis/anunciar/">
+<meta property="og:image" content="https://tdda1.github.io/alianca-web-imoveis/img/link-inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030d33">
+<link rel="icon" href="../img/icone.png">
+<link rel="preload" href="../fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../imoveis/predio.css?v=3">
+<link rel="stylesheet" href="../dizer.css?v=3">
+</head>
+<body class="anunciar">
+<header class="topo">
+  <a class="logo" href="../" aria-label="Aliança Web Imóveis, início"><img src="../img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis"></a>
+  <a class="fio" href="../documentos/#proprietario">Documentos</a>
+</header>
+<main>
+<section class="abre">
+  <h1 class="g">Tem uma janela apagada?</h1>
+  <p class="g frase">Tenho <span class="troca" data-c="t"></span> <span class="troca" data-c="b"></span> para <span class="troca" data-c="o"></span></p>
+  <p class="manda" aria-live="polite"><span id="falta"></span><a class="ir" id="envia" href="https://wa.me/5527997560299" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a></p>
+  <div class="meu" aria-hidden="true"><div class="andar">
+    <i class="luzj"></i><i class="luzj"></i><i class="luzj"></i>
+    <picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="../img/predio/ca-n.webp"><img class="n" src="../img/predio/D-n.webp" alt="" width="2560" height="888"></picture>
+    <picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="../img/predio/ca-l.webp"><img class="l" src="../img/predio/D-l.webp" alt="" width="2560" height="888"></picture>
+  </div></div>
+</section>
+<ol class="passos">
+  <li><strong>Você conta do imóvel</strong>As informações chegam para a equipe junto com o seu contato.</li>
+  <li><strong>Um especialista assume</strong>O pedido vai para o captador que cuida desse tipo de imóvel.</li>
+  <li><strong>A visita é marcada</strong>Ele combina com você o dia de avaliar o imóvel e conferir os documentos.</li>
+</ol>
+<p class="fim"><a href="../documentos/#proprietario">Ver os documentos do proprietário</a></p>
+</main>
+<script src="../dizer.js?v=3"></script>
+<script>
+(() => {
+  const st = {}, E = document.documentElement, falta = document.getElementById('falta'), ir = document.getElementById('envia');
+  const L = {
+    t: { rot: 'Tipo de imóvel', vazio: 'um imóvel', op: [['ap', 'um apartamento'], ['casa', 'uma casa'], ['cob', 'uma cobertura'], ['sala', 'uma sala ou loja'], ['terreno', 'um terreno']] },
+    b: { rot: 'Bairro', vazio: 'em algum bairro', op: [['pc', 'na Praia da Costa'], ['itapua', 'em Itapuã'], ['pi', 'na Praia de Itaparica'], ['cq', 'em Coqueiral de Itaparica'], ['outro', 'em outro bairro']] },
+    o: { rot: 'Alugar ou vender', vazio: 'alugar ou vender', op: [['alugar', 'alugar'], ['vender', 'vender']] }
+  };
+  const diz = c => L[c].op.find(o => o[0] === st[c])[1];
+  dizer(L, st, () => {
+    const n = ['t', 'b', 'o'].filter(c => st[c]).length;
+    E.style.setProperty('--n', n); ['t', 'b', 'o'].forEach((c, i) => E.style.setProperty('--j' + (i + 1), st[c] ? 1 : 0));
+    falta.textContent = n === 3 ? '' : n ? `Falta${n < 2 ? 'm 2 respostas' : ' 1 resposta'}` : 'Toque nas palavras douradas';
+    ir.hidden = n < 3; falta.hidden = n === 3;
+    if (n === 3) ir.href = 'https://wa.me/' + (st.o === 'alugar' ? '5527997560299' : '5527997735432') + '?text=' + encodeURIComponent(`Olá! Tenho ${diz('t')} ${diz('b')} para ${st.o} e quero anunciar com vocês.`);
+  });
+})();
+</script>
+</body>
+</html>

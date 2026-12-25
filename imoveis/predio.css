@@ -29,6 +29,8 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .troca li{display:flex;gap:40px;justify-content:space-between;align-items:baseline;font-size:32px;line-height:1.1;padding:9px 0;cursor:pointer;white-space:nowrap}
 .troca li b{font-size:22px}.troca li:hover,.troca li.foco,.troca li[aria-selected=true]{color:var(--ouro)}.troca li.zero{opacity:.6}
 .lug{white-space:nowrap}
+.ex{all:unset;cursor:pointer;color:var(--ouro);border-bottom:1px solid var(--fio);line-height:1.02;-webkit-box-decoration-break:clone;box-decoration-break:clone}.ex:focus-visible{outline:2px solid var(--fio);outline-offset:4px}
+.ex b{font-size:.92em}.ex i{display:inline-block;width:.42em;height:.42em;margin-left:.22em;background:linear-gradient(45deg,#0000 46%,currentColor 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,currentColor 46% 54%,#0000 54%)}
 .br:hover{text-decoration-color:var(--fio)}.br[aria-pressed=true]{color:var(--ouro);text-decoration-color:var(--fio)}
 .br b{display:inline-block;font-size:max(14px,.36em);vertical-align:.95em;margin-left:.18em;line-height:0}
 .br b.lin{all:unset;font-family:Livvic;font-weight:300;color:var(--ouro);font-size:.92em}
@@ -102,7 +104,7 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 @media(max-aspect-ratio:4/5){
  :root{--esp:58px}
  .topo{padding:20px 24px 0}.logo img{width:112px}.topo .fio{margin-top:4px}
- .ceu{height:auto;min-height:100svh;padding:112px 24px calc(104vw + 34px);overflow:visible}
+ .ceu{height:auto;min-height:100svh;padding:112px 24px calc(104vw + 34px);overflow:visible;overflow-x:clip}
  .frase{position:static;font-size:min(9.3vw,40px);line-height:1.19}
  .troca{position:static}.troca ul{position:fixed;z-index:20;inset:0;min-width:0;border:0;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;transform:none}
  .troca li{font-size:min(8.6vw,36px);border-top:1px solid #ffffff2e;padding:12px 0;white-space:normal}.troca li:first-child{border-color:var(--fio)}

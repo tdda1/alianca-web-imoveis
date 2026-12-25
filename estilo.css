@@ -43,7 +43,7 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .resp{margin-top:20px;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
 .resp a{border-bottom:1px solid var(--fio);padding:8px 0 4px;font-weight:500;white-space:nowrap}
 
-@media(max-aspect-ratio:4/5){
+@media(max-aspect-ratio:4/5),(max-width:760px){
  .so-cel{display:block!important}
  .topo{padding:20px 24px 0}.topo nav{display:none}.logo img{width:112px}.atalho{font-size:18px;padding:12px 0}
  .abre{height:auto;min-height:0;overflow:visible;background:var(--noite)}
