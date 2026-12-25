@@ -53,3 +53,11 @@ header{position:absolute;z-index:3;left:var(--lado);right:var(--lado);top:28px;d
  [data-modo=cima] .nota{bottom:auto;top:78px;width:62vw}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* carregamento: a planta se desenha e os ambientes acendem conforme o apartamento chega */
+#carga{position:absolute;inset:0;z-index:2;background:var(--noite);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(5vh,44px);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;cursor:progress}
+.abrindo #carga{opacity:1;visibility:visible;transition-duration:.3s}.abrindo :is(.intro,.nota,.base){opacity:0;visibility:hidden}
+#carga svg{display:block;width:min(74vw,calc(52vh*var(--r)));aspect-ratio:var(--r);overflow:visible}
+#carga path{fill:none;stroke:var(--ouro);stroke-width:.085}#carga .s path{stroke-width:.045;opacity:.42}
+#carga .d path{stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset .45s}#carga .d .v{stroke:#9fc3ff}#carga .d path.on{stroke-dashoffset:0}
+#carga rect{fill:#ffc27d;opacity:0;transition:opacity .7s}#carga rect.on{opacity:.22}
+#carga p{text-align:center}#carga p b{display:block;font-size:min(13vw,60px);line-height:1;font-variant-numeric:tabular-nums}#carga p span{display:block;margin-top:12px;font-size:24px;line-height:1.1}
