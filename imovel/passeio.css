@@ -25,13 +25,13 @@ header{position:absolute;z-index:3;left:var(--lado);right:var(--lado);top:28px;d
 .intro h1{font-size:min(6vw,12vh,104px);line-height:.98;text-wrap:balance}
 .intro p{margin-top:26px;font-size:20px;text-wrap:balance}.intro p b{font-size:1.35em}
 #entrar{position:relative;margin-top:34px;font-size:min(3.4vw,50px);line-height:1.15;color:var(--ouro);padding-bottom:9px;font-weight:300;letter-spacing:-.02em}
-#entrar[disabled]{cursor:progress}#entrar[disabled] span{opacity:.75}
+#entrar span{font-variant-numeric:tabular-nums}.abrindo #entrar{cursor:progress}#entrar:active{opacity:.7}#capa{cursor:pointer}
 #barra{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--fio);transform:scaleX(0);transform-origin:0 0;transition:transform .5s}
 .base{position:absolute;z-index:3;left:var(--lado);right:var(--lado);bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}.base>*{pointer-events:auto}
 #planta{width:min(21vw,300px)}#planta svg{display:block;width:100%;overflow:visible}
 #planta .ch rect{fill:#ffffff00;cursor:pointer;transition:fill .3s}#planta .ch rect.on{fill:#ffc27d38}@media(hover:hover){#planta .ch rect:hover{fill:#ffc27d2b}}
 #planta path{fill:none;stroke:var(--ouro);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}#planta   .ja{stroke-width:3.5;stroke:#9fc3ff}
-#planta text{fill:#fff;font:400 .68px Livvic,sans-serif;text-anchor:middle;dominant-baseline:middle;pointer-events:none;opacity:0;transition:opacity .3s}
+#planta text{fill:#fff;font-family:Livvic,sans-serif;font-weight:500;paint-order:stroke;stroke:#070a12;stroke-width:.22em;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle;pointer-events:none;opacity:0;transition:opacity .3s}
 #planta text.so{opacity:1}#planta .so:is(rect){fill:#ffc27d2b}#planta .eu{pointer-events:none}#planta .eu path{fill:#ffc27d59;stroke:none}#planta .eu circle{fill:var(--ouro)}
 .cmd{display:flex;gap:34px;font-size:19px;text-shadow:0 0 10px #00113a}.cmd .ou{color:var(--ouro)}
 [data-luz=tarde] #luz .t,[data-luz=noite] #luz .n,[data-modo=cima] #cima .c,html:not([data-modo=cima]) #cima .d{display:none}
