@@ -59,7 +59,7 @@ function frase() {
   const it = v.map(b => `${B[b][0]} <span role="button" tabindex="0" class="br" data-b="${b}" aria-pressed="${st.b.has(b)}">${B[b][1].replace(/((?:\S+ )?\S+)$/, '<i>$1<b>' + n[b] + '</b></i>')}</span>`);
   const resto = o.length - v.length; if (resto > 0) it.push(`em <span role="button" tabindex="0" class="br" aria-pressed="false">mais <b class="lin">${resto}</b> bairros</span>`);
   caixaB.classList.toggle('algum', st.b.size > 0);
-  caixaB.innerHTML = it.map((x, i) => x + (i < it.length - 2 ? ', ' : i === it.length - 2 ? ' ou ' : '')).join('') || 'em Vila Velha';
+  caixaB.innerHTML = it.map((x, i) => i < it.length - 2 ? x.replace('</b></i>', '</b><u>,</u></i>') + ' ' : x + (i === it.length - 2 ? ' ou ' : '')).join('') || 'em Vila Velha';
   caixaX.innerHTML = extras().map(([k, t]) => ` <button type="button" class="ex" data-x="${k}" aria-label="${t}. Retirar da busca">${t.replace(/R\$\s?[\d.]+/, '<b>$&</b>')}<i aria-hidden="true"></i></button>`).join('');
 }
 

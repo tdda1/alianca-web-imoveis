@@ -33,6 +33,7 @@ b{font-weight:300;font-family:Livvic;letter-spacing:-.02em;color:var(--ouro)}
 .ex b{font-size:.92em}.ex i{display:inline-block;width:.42em;height:.42em;margin-left:.22em;background:linear-gradient(45deg,#0000 46%,currentColor 46% 54%,#0000 54%),linear-gradient(-45deg,#0000 46%,currentColor 46% 54%,#0000 54%)}
 .br:hover{text-decoration-color:var(--fio)}.br[aria-pressed=true]{color:var(--ouro);text-decoration-color:var(--fio)}
 .br b{display:inline-block;font-size:max(14px,.36em);vertical-align:.95em;margin-left:.18em;line-height:0}
+.br u{display:inline-block;text-decoration:none;color:var(--virg,#fff)}
 .br b.lin{all:unset;font-family:Livvic;font-weight:300;color:var(--ouro);font-size:.92em}
 .algum .br:not([aria-pressed=true]){color:#c3cfe4}
 
