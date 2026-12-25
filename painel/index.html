@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel · Aliança Web Imóveis</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030d33">
+<link rel="icon" href="../img/icone.png">
+<link rel="preload" href="../fontes/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="painel.css?v=1">
+</head>
+<body>
+<section class="entrar" id="entrar">
+  <div class="noite" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="../img/F-cel.webp"><img src="../img/F-pc.webp" alt=""></picture><picture class="luzes-cidade"><source media="(max-aspect-ratio:4/5),(max-width:760px)" srcset="../img/A-cel.webp"><img src="../img/A-pc.webp" alt=""></picture></div>
+  <div class="conv">
+    <img class="logo" src="../img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis">
+    <h1>Daqui você acende e apaga as janelas</h1>
+    <p>Demonstração. O que você trocar aparece só neste aparelho, e o site de verdade não muda. Na versão final, a entrada é com <span style="white-space:nowrap">e-mail</span> e senha.</p>
+    <button class="ir" id="abrir" type="button">Abrir a demonstração</button>
+  </div>
+</section>
+<div class="mesa" id="mesa" data-aba="editar" hidden>
+  <header>
+    <img class="logo" src="../img/logo.webp" width="300" height="115" alt="Aliança Web Imóveis">
+    <nav id="abas" aria-label="Partes do site"></nav>
+    <button class="fio" id="sair" type="button">Sair</button>
+  </header>
+  <main id="editor"></main>
+  <aside id="previa" aria-label="Como fica no site"><div class="modo" role="group" aria-label="Tamanho da tela"><button type="button" data-m="cel" aria-pressed="true">Celular</button><button type="button" data-m="pc" aria-pressed="false">Computador</button></div><div class="tela" id="tela"></div></aside>
+  <footer>
+    <p id="nota" role="status"></p>
+    <button class="fio" id="descarta" type="button" hidden>Descartar</button>
+    <button class="fio so-cel" id="ver" type="button">Ver o site</button>
+    <button class="ir" id="publicar" type="button" disabled>Publicar</button>
+  </footer>
+</div>
+<script src="../imoveis/dados.js?v=3"></script><script src="../js/contagem.js?v=3"></script><script src="../js/numeros.js?v=3"></script><script src="painel.js?v=1"></script>
+</body>
+</html>

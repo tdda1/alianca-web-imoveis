@@ -3,6 +3,7 @@
 (() => {
   const raiz = document.currentScript.src.replace(/carga\.js.*$/, ''), nav = performance.getEntriesByType('navigation')[0];
   if (document.referrer.startsWith(raiz) && nav?.type !== 'reload' || nav?.type === 'back_forward') return;
+  try { if (parent !== window && parent.PAINEL_ALIANCA === 1) return; } catch { }
   const COL = 4, LIN = 6, SUA = 13, N = COL * LIN, MIN = 1150, MAX = 2600, calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const css = document.createElement('style');
   css.textContent = `#carga{position:fixed;inset:0;z-index:9999;background:#00113a;display:grid;place-items:center;touch-action:none;cursor:default;overflow:hidden}
